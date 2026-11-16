@@ -13,12 +13,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SignuDoc",
-  description:
-    "Free e-signature software for small businesses. Upload, send, sign — no enterprise circus required.",
-  icons: {
-    icon: "/icon.svg",
+  title: {
+    default: "Will Sigmon Media Co.",
+    template: "%s | Will Sigmon Media Co.",
   },
+  description: "Electronic signatures from Will Sigmon Media Co.",
 };
 
 export default function RootLayout({

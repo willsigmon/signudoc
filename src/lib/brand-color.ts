@@ -7,6 +7,8 @@
 // reaches a page is a set of six-digit hex colors built from numbers.
 
 export type BrandPalette = {
+  /** Text on the accent: white for a color made readable, dark for the orange default. */
+  accentFg: string;
   /** Buttons, links and focus rings. White text on it is readable. */
   accent: string;
   accentHover: string;
@@ -20,16 +22,18 @@ export type BrandPalette = {
 };
 
 /** The accent the design ships with. Keep in step with globals.css. */
-export const DEFAULT_BRAND_COLOR = "#5340d6";
+export const DEFAULT_BRAND_COLOR = "#f07900";
 
+// Dark text on the orange (5.9:1); white on it would be 2.8:1.
 export const DEFAULT_BRAND_PALETTE: BrandPalette = {
   accent: DEFAULT_BRAND_COLOR,
-  accentHover: "#4433b8",
-  accentInk: "#4433b8",
-  accentRgb: "83 64 214",
-  accentSoft: "#ece9fd",
-  accentSoftHover: "#e0dbfb",
-  accentSofter: "#f4f2ff",
+  accentFg: "#1c1d2b",
+  accentHover: "#dd6f00",
+  accentInk: "#a65300",
+  accentRgb: "240 121 0",
+  accentSoft: "#fdf0e3",
+  accentSoftHover: "#fce7d1",
+  accentSofter: "#fef6ee",
 };
 
 type Rgb = [red: number, green: number, blue: number];
@@ -144,6 +148,12 @@ export function buildBrandPalette(color: string): BrandPalette | null {
     return null;
   }
 
+  // The shipped color keeps its dark-on-orange palette instead of being
+  // darkened until white text is readable on it.
+  if (normalized === DEFAULT_BRAND_COLOR) {
+    return DEFAULT_BRAND_PALETTE;
+  }
+
   // Rounded to whole channels straight away, so the readability checks
   // below judge the colors that will really be on the page.
   const accent = toRgb(toHex(darkenUntilReadable(toRgb(normalized), [WHITE])));
@@ -160,6 +170,7 @@ export function buildBrandPalette(color: string): BrandPalette | null {
 
   return {
     accent: toHex(accent),
+    accentFg: "#ffffff",
     accentHover: toHex(accentHover),
     accentInk: toHex(accentInk),
     accentRgb: accent.join(" "),
@@ -192,6 +203,7 @@ export function brandPaletteVariables(
 ): Record<string, string> {
   return {
     "--accent": palette.accent,
+    "--accent-fg": palette.accentFg,
     "--accent-hover": palette.accentHover,
     "--accent-ink": palette.accentInk,
     "--accent-rgb": palette.accentRgb,

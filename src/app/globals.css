@@ -12,7 +12,7 @@
   --color-popover: var(--paper-raised);
   --color-popover-foreground: var(--fg);
   --color-primary: var(--accent);
-  --color-primary-foreground: #ffffff;
+  --color-primary-foreground: var(--accent-fg);
   --color-secondary: var(--surface);
   --color-secondary-foreground: var(--fg);
   --color-muted: var(--surface);
@@ -62,13 +62,15 @@
    * The accent and its shades. An install with its own color replaces all
    * of these together, from a rule the layout adds (see brand-color.ts).
    */
-  --accent: #5340d6;
-  --accent-rgb: 83 64 214;
-  --accent-hover: #4433b8;
-  --accent-soft: #ece9fd;
-  --accent-soft-hover: #e0dbfb;
-  --accent-softer: #f4f2ff;
-  --accent-ink: #4433b8;
+  --accent: #f07900;
+  --accent-rgb: 240 121 0;
+  --accent-hover: #dd6f00;
+  --accent-soft: #fdf0e3;
+  --accent-soft-hover: #fce7d1;
+  --accent-softer: #fef6ee;
+  --accent-ink: #a65300;
+  /* Text and icons on the accent: dark, because white on orange is 2.8:1. */
+  --accent-fg: #1c1d2b;
   --danger: #b42318;
   --danger-hover: #912018;
   --danger-soft: #fdebea;

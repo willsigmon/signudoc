@@ -1194,7 +1194,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       aria-pressed={isActive}
       className={`flex min-h-12 items-center gap-3 rounded-[0.875rem] px-2.5 text-left text-sm font-bold transition ${
         isActive
-          ? "bg-(--accent) text-white shadow-(--shadow-sm)"
+          ? "bg-(--accent) text-(--accent-fg) shadow-(--shadow-sm)"
           : "bg-(--surface) text-(--fg) hover:bg-(--accent-softer) hover:text-(--accent-ink)"
       }`}
       onClick={onSelect}
@@ -1203,7 +1203,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       <span
         aria-hidden="true"
         className={`inline-flex size-8 shrink-0 items-center justify-center rounded-[0.625rem] ${
-          isActive ? "bg-white/20 text-white" : "bg-white text-(--accent)"
+          isActive ? "bg-(--accent-fg)/15 text-(--accent-fg)" : "bg-white text-(--accent-ink)"
         }`}
       >
         <Icon className="size-4" strokeWidth={2.2} />
@@ -1211,7 +1211,7 @@ function FieldToolButton({ isActive, onSelect, tool }: FieldToolButtonProps) {
       <span className="flex-1">{tool.label}</span>
       <span
         className={`pr-1.5 text-xs font-semibold ${
-          isActive ? "text-white/85" : "text-(--tertiary)"
+          isActive ? "text-(--accent-fg)" : "text-(--tertiary)"
         }`}
       >
         {isActive ? "Placing" : "Place"}

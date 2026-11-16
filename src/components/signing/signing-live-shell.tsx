@@ -1392,7 +1392,7 @@ function SigningToolbarStatus({
         className={`inline-flex size-6 items-center justify-center rounded-full ${
           remainingFields === 0
             ? "bg-(--success-soft) text-(--success)"
-            : "bg-(--accent) text-white"
+            : "bg-(--accent) text-(--accent-fg)"
         }`}
       >
         {remainingFields === 0 ? (

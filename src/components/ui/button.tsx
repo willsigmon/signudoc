@@ -10,16 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-white [color:#fff] hover:bg-[var(--accent-hover)] hover:text-white hover:[color:#fff]",
+          "bg-primary text-(--accent-fg) [color:var(--accent-fg)] hover:bg-[var(--accent-hover)] hover:text-(--accent-fg) hover:[color:var(--accent-fg)]",
         outline:
           "border-[var(--border-strong)] bg-[var(--paper)] text-card-foreground hover:border-[var(--secondary)] hover:bg-[var(--surface)]",
         secondary:
-          "bg-[var(--accent-soft)] text-[var(--accent-ink)] hover:bg-[#ddd8fb]",
+          "bg-[var(--accent-soft)] text-[var(--accent-ink)] hover:bg-[var(--accent-soft-hover)]",
         ghost:
           "bg-transparent text-[var(--secondary)] hover:bg-[var(--hover)] hover:text-[var(--fg)]",
         destructive:
           "bg-destructive text-white [color:#fff] hover:bg-[var(--danger-hover)]",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-(--accent-ink) underline-offset-4 hover:underline",
       },
       size: {
         default:
@@ -57,7 +57,7 @@ function Button({
     variant === "default" || variant === "destructive"
       ? {
           ...style,
-          color: "#fff",
+          color: variant === "default" ? "var(--accent-fg)" : "#fff",
         }
       : style;
 

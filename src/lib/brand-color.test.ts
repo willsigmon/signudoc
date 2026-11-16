@@ -122,3 +122,27 @@ test("the default palette is the one the stylesheet ships with", async () => {
     assert.ok(css.includes(`${name}: ${value};`), `${name}: ${value}`);
   }
 });
+
+test("the orange default keeps dark text and stays readable", async () => {
+  const { DEFAULT_BRAND_COLOR, DEFAULT_BRAND_PALETTE } =
+    await import("./brand-color.ts");
+  const palette = buildBrandPalette(DEFAULT_BRAND_COLOR);
+
+  assert.equal(palette, DEFAULT_BRAND_PALETTE);
+  assert.equal(DEFAULT_BRAND_COLOR, "#f07900");
+
+  // Text on the button, resting and hovered (white would be 2.8:1).
+  assert.ok(contrastRatio(palette.accentFg, palette.accent) >= 4.5);
+  assert.ok(contrastRatio(palette.accentFg, palette.accentHover) >= 4.5);
+
+  // Brand-colored text on white, the page and the tints.
+  for (const background of [
+    "#ffffff",
+    "#f3f4f8",
+    palette.accentSoft,
+    palette.accentSofter,
+    palette.accentSoftHover,
+  ]) {
+    assert.ok(contrastRatio(palette.accentInk, background) >= 4.5, background);
+  }
+});
